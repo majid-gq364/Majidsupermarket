@@ -1,32 +1,215 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<title>سوپرمارکت مجید</title>
-<style>
-body{font-family:Tahoma;background:#f4f6f8;color:#222;margin:0}
-header{background:#0f5132;color:#fff;padding:14px;text-align:center}
-.hero{background:#1a7f4b;color:#fff;text-align:center;padding:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:1100px;margin:25px auto;padding:0 15px}
-.card{background:#fff;border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.card img{width:100%;height:120px;object-fit:cover;border-radius:8px}
-.price{color:#1a7f4b;font-weight:bold}
-footer{background:#0f5132;color:#cfe8db;text-align:center;padding:15px}
-</style>
-</head>
-<body>
-<header><h1>🛒 سوپرمارکت مجید</h1></header>
-<div class="hero"><h2>تازه و با کیفیت، در خونه شما 🏡</h2></div>
-<div class="grid">
-
-<div class="card"><img src="p1.jpg"><h3>رب گوجه فرنگی ۸۰۰ گرمی طبیعت</h3><div class="price">۳۳۰٬۰۰۰ تومان</div></div>
-<div class="card"><img src="p2.jpg"><h3>تن ماهی ۱۸۰ گرمی طبیعت</h3><div class="price">۲۹۹٬۰۰۰ تومان</div></div>
-<div class="card"><img src="p3.jpg"><h3>سس کچاپ خرسی ۴۵۰ گرمی مهرام</h3><div class="price">۱۵۵٬۰۰۰ تومان</div></div>
-<div class="card"><img src="p4.jpg"><h3>کشمش سبز ۱۴۵ گرمی</h3><div class="price">۱۰۰٬۰۰۰ تومان</div></div>
-<div class="card"><img src="p5.jpg"><h3>زرشک ۸۰ گرمی</h3><div class="price">۱۰۰٬۰۰۰ تومان</div></div>
-<div class="card"><img src="p6.jpg"><h3>سس هزار جزیره ۴۵۰ گرمی مهرام</h3><div class="price">۳۰۰٬۰۰۰ تومان</div></div>
-
+<div class="card">
+  <img src="p1.jpg" alt="رب گوجه فرنگی طبیعت">
+  <h3>رب گوجه فرنگی ۸۰۰ گرمی طبیعت</h3>
+  <div class="price">۳۳۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="رب گوجه فرنگی ۸۰۰ گرمی طبیعت" data-price="330000" data-icon="🥫">افزودن به سبد</button>
 </div>
-<footer><p>© ۱۴۰۵ سوپرمارکت مجید</p></footer>
-</body>
-</html>
+
+<div class="card">
+  <img src="p2.jpg" alt="تن ماهی طبیعت">
+  <h3>تن ماهی ۱۸۰ گرمی طبیعت</h3>
+  <div class="price">۲۹۹٬۰۰۰ تومان</div>
+  <button class="add" data-name="تن ماهی ۱۸۰ گرمی طبیعت" data-price="299000" data-icon="🐟">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p3.jpg" alt="سس کچاپ خرسی مهرام">
+  <h3>سس کچاپ خرسی ۴۵۰ گرمی مهرام</h3>
+  <div class="price">۱۵۵٬۰۰۰ تومان</div>
+  <button class="add" data-name="سس کچاپ خرسی ۴۵۰ گرمی مهرام" data-price="155000" data-icon="🍅">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p4.jpg" alt="کشمش سبز">
+  <h3>کشمش سبز ۱۴۵ گرمی مخصوص سوپرمارکت مجید</h3>
+  <div class="price">۱۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کشمش سبز ۱۴۵ گرمی مخصوص سوپرمارکت مجید" data-price="100000" data-icon="🍏">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p5.jpg" alt="زرشک">
+  <h3>زرشک ۸۰ گرمی مخصوص سوپرمارکت مجید</h3>
+  <div class="price">۱۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="زرشک ۸۰ گرمی مخصوص سوپرمارکت مجید" data-price="100000" data-icon="🔴">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p6.jpg" alt="سس هزار جزیره مهرام">
+  <h3>سس هزار جزیره ۴۵۰ گرمی مهرام</h3>
+  <div class="price">۳۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="سس هزار جزیره ۴۵۰ گرمی مهرام" data-price="300000" data-icon="🥫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p7.jpg" alt="گردو">
+  <h3>گردو ۲۳۵ گرمی مخصوص سوپرمارکت مجید</h3>
+  <div class="price">۵٬۰۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="گردو ۲۳۵ گرمی مخصوص سوپرمارکت مجید" data-price="5000000" data-icon="🥜">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p8.jpg" alt="نباتی فومن">
+  <h3>نباتی فومن ۱۵۰ گرمی مخصوص سوپرمارکت مجید</h3>
+  <div class="price">۱۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="نباتی فومن ۱۵۰ گرمی مخصوص سوپرمارکت مجید" data-price="100000" data-icon="🍬">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p9.jpg" alt="کشمش پلویی">
+  <h3>کشمش پلویی ۱۵۰ گرمی مخصوص سوپرمارکت مجید</h3>
+  <div class="price">۱۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کشمش پلویی ۱۵۰ گرمی مخصوص سوپرمارکت مجید" data-price="100000" data-icon="🍇">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p10.jpg" alt="ترشی لیته مخلوط ماهوند">
+  <h3>ترشی لیته مخلوط ماهوند ۶۸۰ گرمی</h3>
+  <div class="price">۱۲۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="ترشی لیته مخلوط ماهوند ۶۸۰ گرمی" data-price="120000" data-icon="🥒">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p11.jpg" alt="ترشی مخلوط لیته گرین وی">
+  <h3>ترشی مخلوط لیته گرین وی ۶۸۰ گرمی</h3>
+  <div class="price">۱۴۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="ترشی مخلوط لیته گرین وی ۶۸۰ گرمی" data-price="140000" data-icon="🥒">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p12.jpg" alt="خیارشور درجه یک بدر">
+  <h3>خیارشور درجه یک بدر ۷۰۰ گرمی</h3>
+  <div class="price">۱۱۸٬۰۰۰ تومان</div>
+  <button class="add" data-name="خیارشور درجه یک بدر ۷۰۰ گرمی" data-price="118000" data-icon="🥒">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p13.jpg" alt="کرم کاکائو فندقی شیری فرمند">
+  <h3>کرم کاکائو فندقی شیری فرمند ۲۰۰ گرمی</h3>
+  <div class="price">۳۴۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کرم کاکائو فندقی شیری فرمند ۲۰۰ گرمی" data-price="340000" data-icon="🍫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p14.jpg" alt="کنسرو خورش قورمه سبزی با گوشت گیاهی سوییتی">
+  <h3>کنسرو خورش قورمه سبزی با گوشت گیاهی سوییتی ۳۷۰ گرمی</h3>
+  <div class="price">۱۸۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کنسرو خورش قورمه سبزی با گوشت گیاهی سوییتی ۳۷۰ گرمی" data-price="180000" data-icon="🥫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p15.jpg" alt="کنسرو خورش قیمه با گوشت گیاهی سوییتی">
+  <h3>کنسرو خورش قیمه با گوشت گیاهی سوییتی ۳۷۰ گرمی</h3>
+  <div class="price">۱۸۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کنسرو خورش قیمه با گوشت گیاهی سوییتی ۳۷۰ گرمی" data-price="180000" data-icon="🥫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p16.jpg" alt="روغن زیتون بکر لویه">
+  <h3>روغن زیتون بکر لویه ۲۵۰ میلی لیتر</h3>
+  <div class="price">۶۴۹٬۰۰۰ تومان</div>
+  <button class="add" data-name="روغن زیتون بکر لویه ۲۵۰ میلی لیتر" data-price="649000" data-icon="🫒">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p17.jpg" alt="بیسکوئیت کرم دار کاکائویی نادی">
+  <h3>بیسکوئیت کرم دار کاکائویی نادی ۴۰ گرمی</h3>
+  <div class="price">۴۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="بیسکوئیت کرم دار کاکائویی نادی ۴۰ گرمی" data-price="40000" data-icon="🍪">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p18.jpg" alt="کنسرو مایه ماکارونی با سویا چاشنی">
+  <h3>کنسرو مایه ماکارونی با سویا چاشنی ۴۱۰ گرمی</h3>
+  <div class="price">۲۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کنسرو مایه ماکارونی با سویا چاشنی ۴۱۰ گرمی" data-price="200000" data-icon="🍝">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p19.jpg" alt="کنسرو ماهی تون در روغن شیدان">
+  <h3>کنسرو ماهی تون در روغن شیدان ۱۸۰ گرمی</h3>
+  <div class="price">۲۹۹٬۰۰۰ تومان</div>
+  <button class="add" data-name="کنسرو ماهی تون در روغن شیدان ۱۸۰ گرمی" data-price="299000" data-icon="🐟">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p20.jpg" alt="ترشی لیته بندری چاشنی">
+  <h3>ترشی لیته بندری چاشنی ۶۵۰ میلی لیتری</h3>
+  <div class="price">۱۷۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="ترشی لیته بندری چاشنی ۶۵۰ میلی لیتری" data-price="170000" data-icon="🥒">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p21.jpg" alt="کرم کاکائو فندقی کوپا">
+  <h3>کرم کاکائو فندقی کوپا ۲۰۰ گرمی</h3>
+  <div class="price">۴۳۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کرم کاکائو فندقی کوپا ۲۰۰ گرمی" data-price="430000" data-icon="🍫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p22.jpg" alt="زیتون پرورده گیلانی مهرام">
+  <h3>زیتون پرورده گیلانی مهرام ۳۱۰ گرمی</h3>
+  <div class="price">۲۴۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="زیتون پرورده گیلانی مهرام ۳۱۰ گرمی" data-price="240000" data-icon="🫒">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p23.jpg" alt="رب گوجه فرنگی شیشه ای سحر">
+  <h3>رب گوجه فرنگی شیشه ای سحر ۶۸۰ گرمی</h3>
+  <div class="price">۳۲۵٬۰۰۰ تومان</div>
+  <button class="add" data-name="رب گوجه فرنگی شیشه ای سحر ۶۸۰ گرمی" data-price="325000" data-icon="🥫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p24.jpg" alt="کاکائو فندقی شیری فرمند">
+  <h3>کاکائو فندقی شیری فرمند ۱۰۰ گرمی</h3>
+  <div class="price">۲۳۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کاکائو فندقی شیری فرمند ۱۰۰ گرمی" data-price="230000" data-icon="🍫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p25.jpg" alt="رب گوجه فرنگی روژین">
+  <h3>رب گوجه فرنگی روژین ۸۰۰ گرمی</h3>
+  <div class="price">۳۲۹٬۰۰۰ تومان</div>
+  <button class="add" data-name="رب گوجه فرنگی روژین ۸۰۰ گرمی" data-price="329000" data-icon="🥫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p26.jpg" alt="رب گوجه فرنگی شهدین">
+  <h3>رب گوجه فرنگی شهدین ۸۰۰ گرمی</h3>
+  <div class="price">۳۳۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="رب گوجه فرنگی شهدین ۸۰۰ گرمی" data-price="330000" data-icon="🥫">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p27.jpg" alt="شیره خرما مینو">
+  <h3>شیره خرما مینو ۳۶۰ گرمی</h3>
+  <div class="price">۱۷۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="شیره خرما مینو ۳۶۰ گرمی" data-price="170000" data-icon="🍯">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p28.jpg" alt="کره بادام زمینی پر ارین">
+  <h3>کره بادام زمینی پر ارین ۲۵۰ گرمی</h3>
+  <div class="price">۴۰۰٬۰۰۰ تومان</div>
+  <button class="add" data-name="کره بادام زمینی پر ارین ۲۵۰ گرمی" data-price="400000" data-icon="🥜">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p29.jpg" alt="مربا به موسوی">
+  <h3>مربا به موسوی ۲۲۵ گرمی</h3>
+  <div class="price">۱۱۶٬۰۰۰ تومان</div>
+  <button class="add" data-name="مربا به موسوی ۲۲۵ گرمی" data-price="116000" data-icon="🍯">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p30.jpg" alt="مربا گل موسوی">
+  <h3>مربا گل موسوی ۲۲۵ گرمی</h3>
+  <div class="price">۱۴۳٬۰۰۰ تومان</div>
+  <button class="add" data-name="مربا گل موسوی ۲۲۵ گرمی" data-price="143000" data-icon="🌸">افزودن به سبد</button>
+</div>
+
+<div class="card">
+  <img src="p31.jpg" alt="مربا هویج موسوی">
+  <h3>مربا هویج موسوی ۲۲۵ گرمی</h3>
+  <div class="price">۱۰۹٬۰۰۰ تومان</div>
+  <button class="add" data-name="مربا هویج موسوی ۲۲۵ گرمی" data-price="109000" data-icon="🥕">افزودن
