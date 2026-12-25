@@ -2,153 +2,67 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سوپرمارکت مجید</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;color:#1f2937;line-height:1.8}
-html{scroll-behavior:smooth}
-header{background:linear-gradient(90deg,#0f5132,#1a7f4b);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:50}
-header h1{font-size:22px}
-nav a{color:#e8f5ee;text-decoration:none;margin-right:18px;font-size:15px}
-nav a:hover{color:#fff;text-decoration:underline}
-.cart-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 16px;border-radius:50px;cursor:pointer;font-family:inherit;font-size:14px;display:flex;align-items:center;gap:8px}
-#cartCount{background:#ffd166;color:#0f5132;border-radius:20px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;padding:0 6px}
-.hero{background:linear-gradient(135deg,#0f5132,#1a7f4b,#2aa869);color:#fff;text-align:center;padding:70px 20px}
-.hero h2{font-size:32px;margin-bottom:14px}
-.hero p{font-size:17px;opacity:.95;margin-bottom:28px}
-.btn{display:inline-block;background:#ffd166;color:#0f5132;padding:13px 34px;border-radius:50px;text-decoration:none;font-weight:bold;font-size:16px}
-.btn:hover{transform:translateY(-3px)}
-.products{max-width:1100px;margin:0 auto;padding:55px 20px}
-.products h2{text-align:center;font-size:26px;margin-bottom:8px;color:#0f5132}
-.products .sub{text-align:center;color:#6b7280;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.card{background:#fff;border-radius:16px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .25s;border:1px solid #f0f0f0}
-.card:hover{transform:translateY(-7px);box-shadow:0 14px 30px rgba(15,81,50,.14)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px}
-.card h3{font-size:16px;margin-bottom:8px;min-height:44px}
-.card .price{color:#1a7f4b;font-weight:bold;font-size:17px;margin-bottom:14px}
-.card .add{background:linear-gradient(90deg,#1a7f4b,#2aa869);color:#fff;border:none;padding:10px 22px;border-radius:50px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;width:100%}
-.card .add:hover{background:linear-gradient(90deg,#14663c,#1f8f5a)}
-.contact{background:#fff;text-align:center;padding:55px 20px;border-top:1px solid #e5e5e5}
-.contact h2{color:#0f5132;margin-bottom:20px;font-size:26px}
-.contact p{margin-bottom:12px;font-size:16px;color:#4b5563}
-.contact a{color:#1a7f4b;font-weight:bold;text-decoration:none}
-footer{background:#0f5132;color:#cfe8db;text-align:center;padding:24px 20px;font-size:14px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s;z-index:90}
-.overlay.open{opacity:1;visibility:visible}
-.cart-panel{position:fixed;top:0;left:0;width:380px;max-width:92vw;height:100%;background:#fff;z-index:100;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .3s ease}
-.cart-panel.open{transform:translateX(0)}
-.cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eee}
-.cart-head h3{font-size:18px;color:#0f5132}
-.cart-close{background:none;border:none;font-size:22px;cursor:pointer;color:#888;font-family:inherit}
-.cart-body{flex:1;overflow-y:auto;padding:10px 20px}
-.cart-empty{text-align:center;color:#999;padding:50px 10px}
-.cart-item{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #f0f0f0}
-.ci-icon{font-size:26px}
-.ci-info{flex:1;min-width:0}
-.ci-name{font-size:14px;font-weight:bold}
-.ci-price{font-size:13px;color:#1a7f4b}
-.qty{display:flex;align-items:center;gap:6px;font-size:14px}
-.qty button{width:26px;height:26px;border-radius:8px;border:1px solid #ddd;background:#f7f7f7;cursor:pointer;font-family:inherit;font-size:15px}
-.rm-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.6;font-family:inherit}
-.cart-foot{padding:16px 20px;border-top:1px solid #eee;background:#fafafa}
-.total-row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:12px}
-.total-row strong{color:#1a7f4b}
-.order-btn{width:100%;background:#25d366;color:#fff;border:none;padding:13px;border-radius:50px;font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer;margin-bottom:8px}
-.clear-btn{width:100%;background:transparent;color:#999;border:none;padding:6px;font-family:inherit;font-size:13px;cursor:pointer}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f5132;color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;opacity:0;transition:all .3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:600px){header{justify-content:center;text-align:center}nav a{margin:0 9px}.hero h2{font-size:24px}.hero{padding:48px 16px}.card h3{min-height:auto}}
+body{font-family:Tahoma,Arial;background:#f4f6f8;color:#222;margin:0}
+header{background:#0f5132;color:#fff;padding:14px 20px;text-align:center}
+.hero{background:#1a7f4b;color:#fff;text-align:center;padding:40px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;max-width:1100px;margin:30px auto;padding:0 20px}
+.card{background:#fff;border-radius:12px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:8px}
+.card h3{font-size:15px;min-height:40px}
+.price{color:#1a7f4b;font-weight:bold}
+.add{background:#1a7f4b;color:#fff;border:none;padding:9px 18px;border-radius:8px;cursor:pointer;font-family:inherit;width:100%}
+footer{background:#0f5132;color:#cfe8db;text-align:center;padding:18px}
 </style>
 </head>
 <body>
-<header>
-  <h1>🛒 سوپرمارکت مجید</h1>
-  <nav><a href="#home">خانه</a><a href="#products">محصولات</a><a href="#contact">تماس</a></nav>
-  <button class="cart-btn" id="openCart">🛒 سبد خرید <span id="cartCount">۰</span></button>
-</header>
-<section class="hero" id="home">
-  <h2>تازه و با کیفیت، در خونه شما 🏡</h2>
-  <p>خرید آسان از سوپرمارکت مجید — ارسال سریع</p>
-  <a href="#products" class="btn">🛍 مشاهده محصولات</a>
-</section>
-<section class="products" id="products">
-  <h2>محصولات ما</h2>
-  <p class="sub">جدیدترین و با کیفیت ترین محصولات</p>
-  <div class="grid" id="grid"></div>
-</section>
-<section class="contact" id="contact">
-  <h2>تماس با ما</h2>
-  <p>📞 تلفن: <a href="tel:09396183967">۰۹۳۹ ۶۱۸ ۳۹۶۷</a></p>
-  <p>📍 آدرس: رشت، حمیدیان، خیابان بهبودی</p>
-</section>
-<footer><p>© ۱۴۰۵ سوپرمارکت مجید — تمامی حقوق محفوظ است</p></footer>
-<div class="overlay" id="overlay"></div>
-<div class="cart-panel" id="cartPanel">
-  <div class="cart-head"><h3>🛒 سبد خرید شما</h3><button class="cart-close" id="closeCart">✕</button></div>
-  <div class="cart-body" id="cartBody"></div>
-  <div class="cart-foot">
-    <div class="total-row"><span>جمع کل:</span><strong id="totalPrice">۰ تومان</strong></div>
-    <button class="order-btn" id="orderBtn">📲 ثبت سفارش در واتساپ</button>
-    <button class="clear-btn" id="clearBtn">🗑 خالی کردن سبد</button>
-  </div>
+<header><h1>🛒 سوپرمارکت مجید</h1></header>
+<div class="hero"><h2>تازه و با کیفیت، در خونه شما 🏡</h2><p>خرید آسان — ارسال سریع</p></div>
+<div class="grid">
+
+<div class="card"><img src="p1.jpg"><h3>رب گوجه فرنگی ۸۰۰ گرمی طبیعت</h3><div class="price">۳۳۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p2.jpg"><h3>تن ماهی ۱۸۰ گرمی طبیعت</h3><div class="price">۲۹۹٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p3.jpg"><h3>سس کچاپ خرسی ۴۵۰ گرمی مهرام</h3><div class="price">۱۵۵٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p4.jpg"><h3>کشمش سبز ۱۴۵ گرمی</h3><div class="price">۱۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p5.jpg"><h3>زرشک ۸۰ گرمی</h3><div class="price">۱۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p6.jpg"><h3>سس هزار جزیره ۴۵۰ گرمی مهرام</h3><div class="price">۳۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p7.jpg"><h3>گردو ۲۳۵ گرمی</h3><div class="price">۵٬۰۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p8.jpg"><h3>نباتی فومن ۱۵۰ گرمی</h3><div class="price">۱۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p9.jpg"><h3>کشمش پلویی ۱۵۰ گرمی</h3><div class="price">۱۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p10.jpg"><h3>ترشی لیته مخلوط ماهوند ۶۸۰ گرمی</h3><div class="price">۱۲۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p11.jpg"><h3>ترشی مخلوط لیته گرین وی ۶۸۰ گرمی</h3><div class="price">۱۴۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p12.jpg"><h3>خیارشور درجه یک بدر ۷۰۰ گرمی</h3><div class="price">۱۱۸٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p13.jpg"><h3>کرم کاکائو فندقی شیری فرمند ۲۰۰ گرمی</h3><div class="price">۳۴۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p14.jpg"><h3>کنسرو خورش قورمه سبزی با گوشت گیاهی سوییتی ۳۷۰ گرمی</h3><div class="price">۱۸۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p15.jpg"><h3>کنسرو خورش قیمه با گوشت گیاهی سوییتی ۳۷۰ گرمی</h3><div class="price">۱۸۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p16.jpg"><h3>روغن زیتون بکر لویه ۲۵۰ میلی لیتر</h3><div class="price">۶۴۹٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p17.jpg"><h3>بیسکوئیت کرم دار کاکائویی نادی ۴۰ گرمی</h3><div class="price">۴۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p18.jpg"><h3>کنسرو مایه ماکارونی با سویا چاشنی ۴۱۰ گرمی</h3><div class="price">۲۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p19.jpg"><h3>کنسرو ماهی تون در روغن شیدان ۱۸۰ گرمی</h3><div class="price">۲۹۹٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p20.jpg"><h3>ترشی لیته بندری چاشنی ۶۵۰ میلی لیتری</h3><div class="price">۱۷۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p21.jpg"><h3>کرم کاکائو فندقی کوپا ۲۰۰ گرمی</h3><div class="price">۴۳۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p22.jpg"><h3>زیتون پرورده گیلانی مهرام ۳۱۰ گرمی</h3><div class="price">۲۴۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p23.jpg"><h3>رب گوجه فرنگی شیشه ای سحر ۶۸۰ گرمی</h3><div class="price">۳۲۵٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p24.jpg"><h3>کاکائو فندقی شیری فرمند ۱۰۰ گرمی</h3><div class="price">۲۳۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p25.jpg"><h3>رب گوجه فرنگی روژین ۸۰۰ گرمی</h3><div class="price">۳۲۹٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p26.jpg"><h3>رب گوجه فرنگی شهدین ۸۰۰ گرمی</h3><div class="price">۳۳۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p27.jpg"><h3>شیره خرما مینو ۳۶۰ گرمی</h3><div class="price">۱۷۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p28.jpg"><h3>کره بادام زمینی پر ارین ۲۵۰ گرمی</h3><div class="price">۴۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p29.jpg"><h3>مربا به موسوی ۲۲۵ گرمی</h3><div class="price">۱۱۶٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p30.jpg"><h3>مربا گل موسوی ۲۲۵ گرمی</h3><div class="price">۱۴۳٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p31.jpg"><h3>مربا هویج موسوی ۲۲۵ گرمی</h3><div class="price">۱۰۹٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p32.jpg"><h3>مربا آلبالو موسوی ۲۲۵ گرمی</h3><div class="price">۱۷۷٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p33.jpg"><h3>مربا بهارنارنج موسوی ۲۲۵ گرمی</h3><div class="price">۱۷۷٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p34.jpg"><h3>مربا آلبالو لیوانی دلگشا ۲۳۰ گرمی</h3><div class="price">۲۶۵٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p35.jpg"><h3>حلواارده شکری با تزئین پسته ۳۲۷ گرمی</h3><div class="price">۶۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p36.jpg"><h3>صابون حمام Rose لوکس ۹۰ گرمی</h3><div class="price">۱۰۵٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p37.jpg"><h3>کمپوت آناناس اسلایس بی اندکی ۲۲۷ گرمی</h3><div class="price">۲۹۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p38.jpg"><h3>کمپوت هلو سحر ۴۲۰ گرمی</h3><div class="price">۲۵۸٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p39.jpg"><h3>عسل طبیعی فامیلا ۹۰۰ گرمی</h3><div class="price">۶۴۹٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+<div class="card"><img src="p40.jpg"><h3>مربا آلبالو بزرگمهر ۷۸۰ گرمی</h3><div class="price">۴۰۰٬۰۰۰ تومان</div><button class="add">افزودن به سبد</button></div>
+
 </div>
-<div class="toast" id="toast"></div>
-<script>
-const WHATSAPP_NUMBER="989396183967";
-const PRODUCTS=[
-{id:1,name:"رب گوجه فرنگی ۸۰۰ گرمی طبیعت",price:330000,icon:"🥫",img:"p1.jpg"},
-{id:2,name:"تن ماهی ۱۸۰ گرمی طبیعت",price:299000,icon:"🐟",img:"p2.jpg"},
-{id:3,name:"سس کچاپ خرسی ۴۵۰ گرمی مهرام",price:155000,icon:"🍅",img:"p3.jpg"},
-{id:4,name:"کشمش سبز ۱۴۵ گرمی",price:100000,icon:"🍏",img:"p4.jpg"},
-{id:5,name:"زرشک ۸۰ گرمی",price:100000,icon:"🔴",img:"p5.jpg"},
-{id:6,name:"سس هزار جزیره ۴۵۰ گرمی مهرام",price:300000,icon:"🥫",img:"p6.jpg"},
-{id:7,name:"گردو ۲۳۵ گرمی",price:5000000,icon:"🥜",img:"p7.jpg"},
-{id:8,name:"نباتی فومن ۱۵۰ گرمی",price:100000,icon:"🍬",img:"p8.jpg"},
-{id:9,name:"کشمش پلویی ۱۵۰ گرمی",price:100000,icon:"🍇",img:"p9.jpg"},
-{id:10,name:"ترشی لیته مخلوط ماهوند ۶۸۰ گرمی",price:120000,icon:"🥒",img:"p10.jpg"},
-{id:11,name:"ترشی مخلوط لیته گرین وی ۶۸۰ گرمی",price:140000,icon:"🥒",img:"p11.jpg"},
-{id:12,name:"خیارشور درجه یک بدر ۷۰۰ گرمی",price:118000,icon:"🥒",img:"p12.jpg"},
-{id:13,name:"کرم کاکائو فندقی شیری فرمند ۲۰۰ گرمی",price:340000,icon:"🍫",img:"p13.jpg"},
-{id:14,name:"کنسرو خورش قورمه سبزی با گوشت گیاهی سوییتی ۳۷۰ گرمی",price:180000,icon:"🥫",img:"p14.jpg"},
-{id:15,name:"کنسرو خورش قیمه با گوشت گیاهی سوییتی ۳۷۰ گرمی",price:180000,icon:"🥫",img:"p15.jpg"},
-{id:16,name:"روغن زیتون بکر لویه ۲۵۰ میلی لیتر",price:649000,icon:"🫒",img:"p16.jpg"},
-{id:17,name:"بیسکوئیت کرم دار کاکائویی نادی ۴۰ گرمی",price:40000,icon:"🍪",img:"p17.jpg"},
-{id:18,name:"کنسرو مایه ماکارونی با سویا چاشنی ۴۱۰ گرمی",price:200000,icon:"🥫",img:"p18.jpg"},
-{id:19,name:"کنسرو ماهی تون در روغن شیدان ۱۸۰ گرمی",price:299000,icon:"🐟",img:"p19.jpg"},
-{id:20,name:"ترشی لیته بندری چاشنی ۶۵۰ میلی لیتری",price:170000,icon:"🥒",img:"p20.jpg"},
-{id:21,name:"کرم کاکائو فندقی کوپا ۲۰۰ گرمی",price:430000,icon:"🍫",img:"p21.jpg"},
-{id:22,name:"زیتون پرورده گیلانی مهرام ۳۱۰ گرمی",price:240000,icon:"🫒",img:"p22.jpg"},
-{id:23,name:"رب گوجه فرنگی شیشه ای سحر ۶۸۰ گرمی",price:325000,icon:"🍅",img:"p23.jpg"},
-{id:24,name:"کاکائو فندقی شیری فرمند ۱۰۰ گرمی",price:230000,icon:"🍫",img:"p24.jpg"},
-{id:25,name:"رب گوجه فرنگی روژین ۸۰۰ گرمی",price:329000,icon:"🍅",img:"p25.jpg"},
-{id:26,name:"رب گوجه فرنگی شهدین ۸۰۰ گرمی",price:330000,icon:"🍅",img:"p26.jpg"},
-{id:27,name:"شیره خرما مینو ۳۶۰ گرمی",price:170000,icon:"🍯",img:"p27.jpg"},
-{id:28,name:"کره بادام زمینی پر ارین ۲۵۰ گرمی",price:400000,icon:"🥜",img:"p28.jpg"},
-{id:29,name:"مربا به موسوی ۲۲۵ گرمی",price:116000,icon:"🍯",img:"p29.jpg"},
-{id:30,name:"مربا گل موسوی ۲۲۵ گرمی",price:143000,icon:"🌸",img:"p30.jpg"},
-{id:31,name:"مربا هویج موسوی ۲۲۵ گرمی",price:109000,icon:"🥕",img:"p31.jpg"},
-{id:32,name:"مربا آلبالو موسوی ۲۲۵ گرمی",price:177000,icon:"🍒",img:"p32.jpg"},
-{id:33,name:"مربا بهارنارنج موسوی ۲۲۵ گرمی",price:177000,icon:"🍊",img:"p33.jpg"},
-{id:34,name:"مربا آلبالو لیوانی دلگشا ۲۳۰ گرمی",price:265000,icon:"🍒",img:"p34.jpg"},
-{id:35,name:"حلواارده شکری با تزئین پسته ۳۲۷ گرمی",price:600000,icon:"🍯",img:"p35.jpg"},
-{id:36,name:"صابون حمام Rose لوکس ۹۰ گرمی",price:105000,icon:"🧼",img:"p36.jpg"},
-{id:37,name:"کمپوت آناناس اسلایس بی اندکی ۲۲۷ گرمی",price:290000,icon:"🍍",img:"p37.jpg"},
-{id:38,name:"کمپوت هلو سحر ۴۲۰ گرمی",price:258000,icon:"🍑",img:"p38.jpg"},
-{id:39,name:"عسل طبیعی فامیلا ۹۰۰ گرمی",price:649000,icon:"🍯",img:"p39.jpg"},
-{id:40,name:"مربا آلبالو بزرگمهر ۷۸۰ گرمی",price:400000,icon:"🍒",img:"p40.jpg"}
-];
-let cart=JSON.parse(localStorage.getItem("cart"))||[];
-function toFa(n){return n.toLocaleString("fa-IR")}
-function renderProducts(){
-document.getElementById("grid").innerHTML=PRODUCTS.map(p=>
-'<div class="card"><img src="'+p.img+'" alt="'+p.name+'" onerror="this.style.display=\'none\'"><h3>'+p.name+'</h3><div class="price">'+toFa(p.price)+' تومان</div><button class="add" onclick="addToCart('+p.id+')">افزودن به سبد</button></div>').join("");
-}
-function saveCart(){localStorage.setItem("cart",JSON.stringify(cart))}
-function updateCount(){document.getElementById("cartCount").textContent=toFa(cart.reduce((s,i)=>s+i.qty,0))}
-function renderCart(){
-const body=document.getElementById("cartBody");
-if(cart.length===0){body.innerHTML='<div class="cart-empty">سبد خرید شما خالی است 🛒</div>'}
-else{body.innerHTML=cart.map((item,idx)=>
-'<div class="cart-item"><span class="ci-icon">'+item.icon+'</span><div class="ci-info"><div class="ci-name">'+item.name+'</div><div class="ci-price">'+toFa(item.price)+' تومان</div></div><div class="qty"><button onclick
+<footer><p>© ۱۴۰۵ سوپرمارکت مجید</p></footer>
+</body>
+</html>
