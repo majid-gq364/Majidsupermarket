@@ -1,166 +1,7 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سوپرمارکت مجید | مواد غذایی تازه</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Vazirmatn',Tahoma,Arial,sans-serif;background:#f4f6f8;color:#1f2937;line-height:1.8}
-html{scroll-behavior:smooth}
-
-/* هدر */
-header{background:linear-gradient(90deg,#0f5132,#1a7f4b);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(15,81,50,.25)}
-header h1{font-size:22px;display:flex;align-items:center;gap:8px}
-nav a{color:#e8f5ee;text-decoration:none;margin-right:18px;font-size:15px;font-weight:500;transition:.2s}
-nav a:hover{color:#fff;text-decoration:underline}
-.cart-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 16px;border-radius:50px;cursor:pointer;font-family:inherit;font-size:14px;display:flex;align-items:center;gap:8px;transition:.2s}
-.cart-btn:hover{background:rgba(255,255,255,.3);transform:scale(1.03)}
-#cartCount{background:#ffd166;color:#0f5132;border-radius:20px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;padding:0 6px}
-
-/* بخش معرفی */
-.hero{background:linear-gradient(135deg,#0f5132 0%,#1a7f4b 45%,#2aa869 100%);color:#fff;text-align:center;padding:70px 20px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,.08);border-radius:50%}
-.hero::after{content:"";position:absolute;bottom:-80px;left:-40px;width:260px;height:260px;background:rgba(255,255,255,.06);border-radius:50%}
-.hero h2{font-size:32px;margin-bottom:14px;position:relative}
-.hero p{font-size:17px;opacity:.95;margin-bottom:28px;position:relative}
-.btn{display:inline-block;background:#ffd166;color:#0f5132;padding:13px 34px;border-radius:50px;text-decoration:none;font-weight:bold;font-size:16px;transition:.25s;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.18)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.25)}
-
-/* محصولات */
-.products{max-width:1100px;margin:0 auto;padding:55px 20px}
-.products h2{text-align:center;font-size:26px;margin-bottom:8px;color:#0f5132}
-.products .sub{text-align:center;color:#6b7280;margin-bottom:30px;font-size:15px}
-
-/* دسته بندی */
-.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:34px}
-.cat{background:#fff;border:1.5px solid #e5e7eb;color:#4b5563;padding:8px 18px;border-radius:50px;cursor:pointer;font-family:inherit;font-size:14px;transition:.2s}
-.cat:hover{border-color:#1a7f4b;color:#1a7f4b}
-.cat.active{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.card{background:#fff;border-radius:16px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s;position:relative;border:1px solid #f0f0f0}
-.card:hover{transform:translateY(-7px);box-shadow:0 14px 30px rgba(15,81,50,.14)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;transition:transform .3s}
-.card:hover img{transform:scale(1.04)}
-.card .badge{position:absolute;top:14px;right:14px;background:#e63946;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:bold}
-.card h3{font-size:16px;margin-bottom:8px;color:#1f2937;min-height:44px}
-.card .price{color:#1a7f4b;font-weight:bold;font-size:17px;margin-bottom:14px}
-.card .add{background:linear-gradient(90deg,#1a7f4b,#2aa869);color:#fff;border:none;padding:10px 22px;border-radius:50px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;transition:.2s;width:100%}
-.card .add:hover{background:linear-gradient(90deg,#14663c,#1f8f5a);transform:scale(1.02)}
-
-/* تماس */
-.contact{background:#fff;text-align:center;padding:55px 20px;border-top:1px solid #e5e5e5}
-.contact h2{color:#0f5132;margin-bottom:20px;font-size:26px}
-.contact p{margin-bottom:12px;font-size:16px;color:#4b5563}
-.contact a{color:#1a7f4b;font-weight:bold;text-decoration:none}
-.contact .info-box{display:inline-flex;align-items:center;gap:10px;background:#f0faf4;padding:12px 24px;border-radius:12px;margin:6px}
-
-/* فوتر */
-footer{background:#0f5132;color:#cfe8db;text-align:center;padding:24px 20px;font-size:14px}
-
-/* سبد خرید */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s;z-index:90}
-.overlay.open{opacity:1;visibility:visible}
-.cart-panel{position:fixed;top:0;left:0;width:380px;max-width:92vw;height:100%;background:#fff;z-index:100;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .3s ease;box-shadow:4px 0 20px rgba(0,0,0,.15)}
-.cart-panel.open{transform:translateX(0)}
-.cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eee;background:#f8faf9}
-.cart-head h3{font-size:18px;color:#0f5132}
-.cart-close{background:none;border:none;font-size:22px;cursor:pointer;color:#888;line-height:1;font-family:inherit}
-.cart-body{flex:1;overflow-y:auto;padding:10px 20px}
-.cart-empty{text-align:center;color:#999;padding:50px 10px;font-size:15px}
-.cart-item{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #f0f0f0}
-.ci-icon{font-size:26px}
-.ci-info{flex:1;min-width:0}
-.ci-name{font-size:14px;font-weight:bold}
-.ci-price{font-size:13px;color:#1a7f4b}
-.qty{display:flex;align-items:center;gap:6px;font-size:14px}
-.qty button{width:26px;height:26px;border-radius:8px;border:1px solid #ddd;background:#f7f7f7;cursor:pointer;font-family:inherit;font-size:15px;line-height:1}
-.qty button:hover{background:#eaf6ef}
-.rm-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.6;font-family:inherit}
-.rm-btn:hover{opacity:1}
-.cart-foot{padding:16px 20px;border-top:1px solid #eee;background:#fafafa}
-.total-row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:12px}
-.total-row strong{color:#1a7f4b}
-.order-btn{width:100%;background:#25d366;color:#fff;border:none;padding:13px;border-radius:50px;font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer;margin-bottom:8px;transition:.2s}
-.order-btn:hover{background:#1eb958}
-.clear-btn{width:100%;background:transparent;color:#999;border:none;padding:6px;font-family:inherit;font-size:13px;cursor:pointer}
-.clear-btn:hover{color:#e63946}
-
-/* پیام */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f5132;color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;opacity:0;transition:all .3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-@media(max-width:600px){header{justify-content:center;text-align:center}nav a{margin:0 9px}.hero h2{font-size:24px}.hero{padding:48px 16px}.card h3{min-height:auto}}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>🛒 سوپرمارکت مجید</h1>
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#products">محصولات</a>
-    <a href="#contact">تماس</a>
-  </nav>
-  <button class="cart-btn" id="openCart">🛒 سبد خرید <span id="cartCount">۰</span></button>
-</header>
-
-<section class="hero" id="home">
-  <h2>تازه و با کیفیت، در خونه شما 🏡</h2>
-  <p>خرید آسان از سوپرمارکت مجید — ارسال سریع به سراسر شهر</p>
-  <a href="#products" class="btn">🛍 مشاهده محصولات</a>
-</section>
-
-<section class="products" id="products">
-  <h2>محصولات ما</h2>
-  <p class="sub">جدیدترین و با کیفیت ترین محصولات</p>
-
-  <div class="cats" id="cats">
-    <button class="cat active" data-cat="all">همه</button>
-    <button class="cat" data-cat="لبنیات">لبنیات</button>
-    <button class="cat" data-cat="کنسرو">کنسرو</button>
-    <button class="cat" data-cat="مربا">مربا و عسل</button>
-    <button class="cat" data-cat="ترشی">ترشی و شور</button>
-    <button class="cat" data-cat="تنقلات">تنقلات</button>
-  </div>
-
-  <div class="grid" id="grid">
-    <!-- محصولات اینجا -->
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <h2>تماس با ما</h2>
-  <div class="info-box">📞 تلفن: <a href="tel:09396183967">۰۹۳۹ ۶۱۸ ۳۹۶۷</a></div>
-  <div class="info-box">📍 آدرس: رشت، حمیدیان، خیابان بهبودی</div>
-</section>
-
-<footer>
-  <p>© ۱۴۰۵ سوپرمارکت مجید — تمامی حقوق محفوظ است</p>
-</footer>
-
-<!-- سبد خرید -->
-<div class="overlay" id="overlay"></div>
-<div class="cart-panel" id="cartPanel">
-  <div class="cart-head">
-    <h3>🛒 سبد خرید شما</h3>
-    <button class="cart-close" id="closeCart">✕</button>
-  </div>
-  <div class="cart-body" id="cartBody"></div>
-  <div class="cart-foot">
-    <div class="total-row"><span>جمع کل:</span><strong id="totalPrice">۰ تومان</strong></div>
-    <button class="order-btn" id="orderBtn">📲 ثبت سفارش در واتساپ</button>
-    <button class="clear-btn" id="clearBtn">🗑 خالی کردن سبد</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
 <script>
 const WHATSAPP_NUMBER = "989396183967";
 
-// داده محصولات — اینجا راحت تر از HTML خالصه
+// داده محصولات
 const PRODUCTS = [
   {id:1, name:"رب گوجه فرنگی ۸۰۰ گرمی طبیعت", price:330000, icon:"🥫", img:"p1.jpg", cat:"کنسرو"},
   {id:2, name:"تن ماهی ۱۸۰ گرمی طبیعت", price:299000, icon:"🐟", img:"p2.jpg", cat:"کنسرو"},
@@ -189,4 +30,162 @@ const PRODUCTS = [
   {id:25, name:"رب گوجه فرنگی روژین ۸۰۰ گرمی", price:329000, icon:"🍅", img:"p25.jpg", cat:"کنسرو"},
   {id:26, name:"رب گوجه فرنگی شهدین ۸۰۰ گرمی", price:330000, icon:"🍅", img:"p26.jpg", cat:"کنسرو"},
   {id:27, name:"شیره خرما مینو ۳۶۰ گرمی", price:170000, icon:"🍯", img:"p27.jpg", cat:"مربا"},
-  {id:28, name:"کره بادام زمینی پر ارین ۲۵۰ گرمی", price:
+  {id:28, name:"کره بادام زمینی پر ارین ۲۵۰ گرمی", price:400000, icon:"🥜", img:"p28.jpg", cat:"تنقلات"},
+  {id:29, name:"مربا به موسوی ۲۲۵ گرمی", price:116000, icon:"🍯", img:"p29.jpg", cat:"مربا"},
+  {id:30, name:"مربا گل موسوی ۲۲۵ گرمی", price:143000, icon:"🌸", img:"p30.jpg", cat:"مربا"},
+  {id:31, name:"مربا هویج موسوی ۲۲۵ گرمی", price:109000, icon:"🥕", img:"p31.jpg", cat:"مربا"},
+  {id:32, name:"مربا آلبالو موسوی ۲۲۵ گرمی", price:177000, icon:"🍒", img:"p32.jpg", cat:"مربا"},
+  {id:33, name:"مربا بهارنارنج موسوی ۲۲۵ گرمی", price:177000, icon:"🍊", img:"p33.jpg", cat:"مربا"},
+  {id:34, name:"مربا آلبالو لیوانی دلگشا ۲۳۰ گرمی", price:265000, icon:"🍒", img:"p34.jpg", cat:"مربا"},
+  {id:35, name:"حلواارده شکری با تزئین پسته ۳۲۷ گرمی", price:600000, icon:"🍯", img:"p35.jpg", cat:"تنقلات"},
+  {id:36, name:"صابون حمام Rose لوکس ۹۰ گرمی", price:105000, icon:"🧼", img:"p36.jpg", cat:"تنقلات"},
+  {id:37, name:"کمپوت آناناس اسلایس بی اندکی ۲۲۷ گرمی", price:290000, icon:"🍍", img:"p37.jpg", cat:"مربا"},
+  {id:38, name:"کمپوت هلو سحر ۴۲۰ گرمی", price:258000, icon:"🍑", img:"p38.jpg", cat:"مربا"},
+  {id:39, name:"عسل طبیعی فامیلا ۹۰۰ گرمی", price:649000, icon:"🍯", img:"p39.jpg", cat:"مربا"},
+  {id:40, name:"مربا آلبالو بزرگمهر ۷۸۰ گرمی", price:400000, icon:"🍒", img:"p40.jpg", cat:"مربا"}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let currentCat = "all";
+
+function toFa(n) {
+  return n.toLocaleString("fa-IR");
+}
+
+// ساخت کارت محصولات
+function renderProducts() {
+  const grid = document.getElementById("grid");
+  const list = currentCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
+  grid.innerHTML = list.map(p => `
+    <div class="card">
+      <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+      <h3>${p.name}</h3>
+      <div class="price">${toFa(p.price)} تومان</div>
+      <button class="add" onclick="addToCart('${p.name}', ${p.price}, '${p.icon}')">افزودن به سبد</button>
+    </div>
+  `).join("");
+}
+
+// فیلتر دسته بندی
+document.querySelectorAll(".cat").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".cat").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    renderProducts();
+  });
+});
+
+// سبد خرید
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function updateCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById("cartCount").textContent = toFa(total);
+}
+
+function renderCart() {
+  const body = document.getElementById("cartBody");
+  if (cart.length === 0) {
+    body.innerHTML = '<div class="cart-empty">سبد خرید شما خالی است 🛒</div>';
+  } else {
+    body.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <span class="ci-icon">${item.icon}</span>
+        <div class="ci-info">
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-price">${toFa(item.price)} تومان</div>
+        </div>
+        <div class="qty">
+          <button onclick="changeQty(${idx}, -1)">−</button>
+          <span>${toFa(item.qty)}</span>
+          <button onclick="changeQty(${idx}, 1)">+</button>
+        </div>
+        <button class="rm-btn" onclick="removeItem(${idx})">🗑</button>
+      </div>
+    `).join("");
+  }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById("totalPrice").textContent = toFa(total) + " تومان";
+  updateCount();
+}
+
+function addToCart(name, price, icon) {
+  const found = cart.find(i => i.name === name);
+  if (found) {
+    found.qty++;
+  } else {
+    cart.push({ name, price, icon, qty: 1 });
+  }
+  saveCart();
+  renderCart();
+  showToast("✅ " + name + " به سبد اضافه شد");
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) {
+    cart.splice(idx, 1);
+  }
+  saveCart();
+  renderCart();
+}
+
+function removeItem(idx) {
+  cart.splice(idx, 1);
+  saveCart();
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  saveCart();
+  renderCart();
+  showToast("سبد خرید خالی شد");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function sendOrder() {
+  if (cart.length === 0) {
+    showToast("سبد خرید شما خالی است");
+    return;
+  }
+  let msg = "🛒 سفارش جدید از سایت:\n\n";
+  cart.forEach(i => {
+    msg += i.icon + " " + i.name + " × " + i.qty + " = " + (i.price * i.qty).toLocaleString("fa-IR") + " تومان\n";
+  });
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  msg += "\n💰 جمع کل: " + total.toLocaleString("fa-IR") + " تومان";
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+}
+
+// رویدادهای سبد
+document.getElementById("openCart").addEventListener("click", () => {
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("overlay").classList.add("open");
+});
+
+document.getElementById("closeCart").addEventListener("click", closeCart);
+document.getElementById("overlay").addEventListener("click", closeCart);
+
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+}
+
+document.getElementById("orderBtn").addEventListener("click", sendOrder);
+document.getElementById("clearBtn").addEventListener("click", clearCart);
+
+// بارگذاری اولیه
+renderProducts();
+renderCart();
+</script>
